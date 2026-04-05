@@ -1,0 +1,9 @@
+<resources>
+    <string name="title">Shopping Calculator</string>
+    <string name="intro">Enter your shopping data</string>
+    <string name="harga">Item Price</string>
+    <string name="jumlah">Item Quantity</string>
+    <string name="hitung">Calculate</string>
+    <string name="reset">Reset</string>
+    <string name="share">Share</string>
+</resources>

@@ -36,7 +36,7 @@ fun AboutScreen(navController: NavController) {
         ) {
             Text("Shopping Calculator App")
             Text("Aplikasi untuk menghitung total belanja dengan cepat.")
-            Text("Dibuat oleh: Nama Kamu")
+            Text("Dibuat oleh: Biamtiero")
         }
     }
 }

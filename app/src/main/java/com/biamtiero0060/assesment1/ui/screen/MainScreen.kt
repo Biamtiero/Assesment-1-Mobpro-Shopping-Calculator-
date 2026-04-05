@@ -13,6 +13,10 @@ import androidx.navigation.NavController
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import com.biamtiero0060.assesment1.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,8 +53,12 @@ fun MainScreen(navController: NavController) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-
-            Text("Masukkan data belanja")
+            Image(
+                painter = painterResource(R.drawable.shopping),
+                contentDescription = "Shopping Image",
+                modifier = Modifier.fillMaxWidth()
+            )
+            Text(stringResource(R.string.intro))
 
             OutlinedTextField(
                 value = harga,
