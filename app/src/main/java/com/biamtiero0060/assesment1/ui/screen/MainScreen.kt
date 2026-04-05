@@ -6,9 +6,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import android.content.Intent
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun MainScreen() {
+    val context = LocalContext.current
 
     var harga by remember { mutableStateOf("") }
     var jumlah by remember { mutableStateOf("") }
@@ -64,6 +67,29 @@ fun MainScreen() {
 
         }) {
             Text("Hitung")
+        }
+
+        Button(onClick = {
+            val hasilText = "Total belanja saya: Rp $total"
+
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, hasilText)
+            }
+
+            context.startActivity(Intent.createChooser(intent, "Share via"))
+        }) {
+            Text("Share")
+        }
+
+        Button(onClick = {
+            harga = ""
+            jumlah = ""
+            total = 0.0
+            hargaError = false
+            jumlahError = false
+        }) {
+            Text("Reset")
         }
 
         Text("Total: Rp $total")
