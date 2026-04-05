@@ -2,19 +2,20 @@ package com.biamtiero0060.assesment1.ui.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.Button
 
 @Composable
 fun MainScreen() {
 
     var harga by remember { mutableStateOf("") }
     var jumlah by remember { mutableStateOf("") }
-    var total by remember { mutableStateOf(0.0) }
+    var total by remember { mutableDoubleStateOf(0.0) }
+
+    var hargaError by remember { mutableStateOf(false) }
+    var jumlahError by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier.padding(16.dp)
@@ -24,22 +25,47 @@ fun MainScreen() {
 
         OutlinedTextField(
             value = harga,
-            onValueChange = { harga = it },
-            label = { Text("Harga Barang") }
+            onValueChange = {
+                harga = it
+                hargaError = false
+            },
+            label = { Text("Harga Barang") },
+            isError = hargaError,
+            supportingText = {
+                if (hargaError) Text("Input tidak valid")
+            }
         )
 
         OutlinedTextField(
             value = jumlah,
-            onValueChange = { jumlah = it },
-            label = { Text("Jumlah Barang") }
+            onValueChange = {
+                jumlah = it
+                jumlahError = false
+            },
+            label = { Text("Jumlah Barang") },
+            isError = jumlahError,
+            supportingText = {
+                if (jumlahError) Text("Input tidak valid")
+            }
         )
+
         Button(onClick = {
-            val h = harga.toDoubleOrNull() ?: 0.0
-            val j = jumlah.toDoubleOrNull() ?: 0.0
-            total = h * j
+
+            hargaError = harga.isBlank() || harga.toDoubleOrNull() == null || harga.toDouble() <= 0
+            jumlahError = jumlah.isBlank() || jumlah.toDoubleOrNull() == null || jumlah.toDouble() <= 0
+
+            if (!hargaError && !jumlahError) {
+                val h = harga.toDouble()
+                val j = jumlah.toDouble()
+                total = h * j
+            } else {
+                total = 0.0
+            }
+
         }) {
             Text("Hitung")
         }
+
         Text("Total: Rp $total")
     }
 }
