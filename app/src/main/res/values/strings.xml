@@ -1,10 +1,17 @@
 <resources>
     <string name="app_name" translatable="false">Assesment 1</string>
-    <string name="title">Shopping Calculator</string>
-    <string name="intro">Masukkan data belanja</string>
-    <string name="harga">Harga Barang</string>
-    <string name="jumlah">Jumlah Barang</string>
-    <string name="hitung">Hitung</string>
-    <string name="reset">Reset</string>
-    <string name="share">Share</string>
+        <string name="title">Shopping Calculator</string>
+        <string name="intro">Masukkan data belanja</string>
+        <string name="harga">Harga Barang</string>
+        <string name="jumlah">Jumlah Barang</string>
+        <string name="hitung">Hitung</string>
+        <string name="reset">Reset</string>
+        <string name="share">Share</string>
+        <string name="error_input">Input tidak valid</string>
+        <string name="diskon">Gunakan diskon 10%</string>
+
+        <string name="about">About</string>
+        <string name="about_title">Shopping Calculator App</string>
+        <string name="about_desc">Aplikasi untuk menghitung total belanja dengan cepat.</string>
+        <string name="about_author">Dibuat oleh: Biamtiero</string>
 </resources>

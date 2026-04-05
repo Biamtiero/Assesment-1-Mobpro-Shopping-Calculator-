@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name" translatable="false">Assesment 1</string>
     <string name="title">Shopping Calculator</string>
     <string name="intro">Enter your shopping data</string>
     <string name="harga">Item Price</string>
@@ -6,4 +7,11 @@
     <string name="hitung">Calculate</string>
     <string name="reset">Reset</string>
     <string name="share">Share</string>
+    <string name="error_input">Invalid input</string>
+    <string name="diskon">Use 10% discount</string>
+
+    <string name="about">About</string>
+    <string name="about_title">Shopping Calculator App</string>
+    <string name="about_desc">App to quickly calculate shopping totals.</string>
+    <string name="about_author">Created by: Biamtiero</string>
 </resources>
